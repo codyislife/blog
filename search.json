@@ -4,28 +4,21 @@
     "href": "sobre.html",
     "title": "Sobre el proyecto",
     "section": "",
-    "text": "Un espacio para mirar distintos temas de las ciencias sociales a través de los datos: dashboards interactivos, estadísticas y artículos."
+    "text": "Espacio donde facilito data compleja en datos cómodos y con sentido."
   },
   {
     "objectID": "sobre.html#quién-escribe",
     "href": "sobre.html#quién-escribe",
     "title": "Sobre el proyecto",
     "section": "Quién escribe",
-    "text": "Quién escribe\nTu formación, tus áreas de interés y por qué empezaste este proyecto."
+    "text": "Quién escribe\nActualmente tengo entre 20 a 30 años, me he dedicado durante todo mi desarrollo profesional al análisis, modelamiento y explicaciones de los datos. En el mundo de la IA creo que es necesario que, si se complementan las cosas, se puedan hacer de buena manera.\nDentro de este blog realizaré dashboards los cuales voy a disponibilizar a público, como una forma de pasatiempo más que a nivel profesional."
   },
   {
     "objectID": "sobre.html#principios",
     "href": "sobre.html#principios",
     "title": "Sobre el proyecto",
     "section": "Principios",
-    "text": "Principios\n\nCada cifra lleva su fuente y su fecha de actualización.\nEl código de los análisis es abierto: en cada artículo puedes desplegar “Ver código”.\nSe separa el análisis de los datos de la opinión.\nLas correcciones se señalan al final de cada página."
-  },
-  {
-    "objectID": "sobre.html#contacto",
-    "href": "sobre.html#contacto",
-    "title": "Sobre el proyecto",
-    "section": "Contacto",
-    "text": "Contacto\nCorreo, GitHub u otras redes."
+    "text": "Principios\n\nTrasparencia: Los datos publicados en este sitio son totalmente públicos, tanto en los visualizadores de datos como en los post que se realicen.\nCódigo Abierto: Tanto el código, como el blog, es de código abierto.\nLas opiniones siempre serán vinculada a post, nunca al dashboards, todas las opiniones están fundamentadas en datos.\nLas correcciones se señalan al final de cada página."
   },
   {
     "objectID": "posts/2026-12-10-matricula-r/index.html",
