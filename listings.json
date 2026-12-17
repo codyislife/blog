@@ -1,0 +1,25 @@
+[
+  {
+    "listing": "/index.html",
+    "items": [
+      "/dashboards/mercado-laboral/index.html",
+      "/dashboards/inflacion-quarto/index.html",
+      "/posts/2026-12-14-desigualdad-python/index.html",
+      "/posts/2026-12-10-matricula-r/index.html"
+    ]
+  },
+  {
+    "listing": "/articulos.html",
+    "items": [
+      "/posts/2026-12-14-desigualdad-python/index.html",
+      "/posts/2026-12-10-matricula-r/index.html"
+    ]
+  },
+  {
+    "listing": "/dashboards.html",
+    "items": [
+      "/dashboards/mercado-laboral/index.html",
+      "/dashboards/inflacion-quarto/index.html"
+    ]
+  }
+]

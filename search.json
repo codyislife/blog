@@ -1,0 +1,177 @@
+[
+  {
+    "objectID": "sobre.html",
+    "href": "sobre.html",
+    "title": "Sobre el proyecto",
+    "section": "",
+    "text": "Un espacio para mirar distintos temas de las ciencias sociales a través de los datos: dashboards interactivos, estadísticas y artículos."
+  },
+  {
+    "objectID": "sobre.html#quién-escribe",
+    "href": "sobre.html#quién-escribe",
+    "title": "Sobre el proyecto",
+    "section": "Quién escribe",
+    "text": "Quién escribe\nTu formación, tus áreas de interés y por qué empezaste este proyecto."
+  },
+  {
+    "objectID": "sobre.html#principios",
+    "href": "sobre.html#principios",
+    "title": "Sobre el proyecto",
+    "section": "Principios",
+    "text": "Principios\n\nCada cifra lleva su fuente y su fecha de actualización.\nEl código de los análisis es abierto: en cada artículo puedes desplegar “Ver código”.\nSe separa el análisis de los datos de la opinión.\nLas correcciones se señalan al final de cada página."
+  },
+  {
+    "objectID": "sobre.html#contacto",
+    "href": "sobre.html#contacto",
+    "title": "Sobre el proyecto",
+    "section": "Contacto",
+    "text": "Contacto\nCorreo, GitHub u otras redes."
+  },
+  {
+    "objectID": "posts/2026-12-10-matricula-r/index.html",
+    "href": "posts/2026-12-10-matricula-r/index.html",
+    "title": "La matrícula universitaria se duplicó: ¿y la calidad?",
+    "section": "",
+    "text": "Ejemplo con datos ilustrativos: reemplázalos por tus propios datos.\nEl gráfico usa renderings: [light, dark], así que se dibuja dos veces y el sitio muestra la versión que corresponde al modo del lector.\n\n\nMás estudiantes no siempre significa mejores resultados. Así se ve la evolución de la matrícula por tipo de institución.\n\n\nVer código\nsource(\"utilidades/tema_indice.R\")\n\ndatos &lt;- data.frame(\n  anio = rep(2010:2025, 3),\n  tipo = rep(c(\"Universidades\", \"Institutos profesionales\", \"Centros de formación técnica\"), each = 16),\n  miles = c(round(seq(580, 760, length.out = 16)),\n            round(seq(220, 420, length.out = 16)),\n            round(seq(120, 150, length.out = 16)))\n)\n\ngrafico &lt;- function(modo) {\n  ggplot(datos, aes(anio, miles, fill = tipo)) +\n    geom_col(width = 0.75) +\n    scale_fill_indice(modo, name = NULL) +\n    scale_y_continuous(labels = function(x) format(x, big.mark = \".\")) +\n    labs(x = NULL, y = \"Miles de estudiantes\",\n         title = \"Matrícula de pregrado por tipo de institución\",\n         caption = \"Fuente: datos ilustrativos para este ejemplo.\") +\n    theme_indice(modo)\n}\n\ngrafico(\"claro\")\ngrafico(\"oscuro\")\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFuente: nombre de la institución o base de datos.\nPeriodo: 2010–2025.\nLimitaciones: qué no permite concluir este análisis."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Los datos detrás de los debates",
+    "section": "",
+    "text": "Datos · Dashboards · Análisis\n\n\nDashboards interactivos, estadísticas y artículos sobre ciencias sociales, con las fuentes y la metodología siempre a la vista."
+  },
+  {
+    "objectID": "index.html#dashboards",
+    "href": "index.html#dashboards",
+    "title": "Los datos detrás de los debates",
+    "section": "Dashboards",
+    "text": "Dashboards\n\n\n\n\n\n\n\n\n\n\nMercado laboral\n\n\nEjemplo de dashboard de Looker Studio incrustado, con indicadores destacados arriba.\n\n\n\n14 dic 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nInflación (dashboard hecho con Quarto)\n\n\nEjemplo de dashboard construido directamente en Python con Quarto, sin Looker ni Power BI.\n\n\n\n12 dic 2026\n\n\n\n\n\n\nNo hay resultados\n\nVer todos los dashboards →"
+  },
+  {
+    "objectID": "index.html#artículos-recientes",
+    "href": "index.html#artículos-recientes",
+    "title": "Los datos detrás de los debates",
+    "section": "Artículos recientes",
+    "text": "Artículos recientes\n\n\n\n\n\n\n\n\n\n\n¿Qué tan desigual es el ingreso en la región?\n\n\n\nEconomía\n\nPython\n\n\n\nUn ejemplo de artículo en Python: indicadores, gráfico interactivo con plotly, tabla y nota metodológica.\n\n\n\n14 dic 2026\n\n\n\n\n\n\n\n\n\n\n\nLa matrícula universitaria se duplicó: ¿y la calidad?\n\n\n\nEducación\n\nR\n\n\n\nUn ejemplo de artículo en R: gráfico de ggplot2 que cambia solo entre modo claro y oscuro.\n\n\n\n10 dic 2026\n\n\n\n\n\n\nNo hay resultados\n\nVer todos los artículos →"
+  },
+  {
+    "objectID": "dashboards/mercado-laboral/index.html",
+    "href": "dashboards/mercado-laboral/index.html",
+    "title": "Mercado laboral",
+    "section": "",
+    "text": "Tasa de desempleo8,7%▼ 0,3 pp vs. trimestre anterior\nPersonas ocupadas9,4 M▲ 1,8% interanual\nTasa de informalidad27,1%▲ 0,5 pp\nTasa de participación62,3%Sin cambios\n\n\n\nFuente: [institución]. Última actualización de los datos: [fecha].\n\n\nQué muestra: describe en una frase qué se puede explorar en el panel.\nFuente y periodicidad: de dónde vienen los datos y cada cuánto se actualizan.\nCómo leerlo: filtros disponibles y advertencias."
+  },
+  {
+    "objectID": "articulos.html",
+    "href": "articulos.html",
+    "title": "Artículos",
+    "section": "",
+    "text": "Ordenar por\n      Por defecto\n      \n        Fecha - Más antiguo\n      \n      \n        Fecha - Más reciente\n      \n      \n        Título\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\n¿Qué tan desigual es el ingreso en la región?\n\n2 minutos\n\n\nEconomía\n\nPython\n\n\n\nUn ejemplo de artículo en Python: indicadores, gráfico interactivo con plotly, tabla y nota metodológica.\n\n\n\n14 dic 2026\n\n\n\n\n\n\n\n\n\n\n\nLa matrícula universitaria se duplicó: ¿y la calidad?\n\n2 minutos\n\n\nEducación\n\nR\n\n\n\nUn ejemplo de artículo en R: gráfico de ggplot2 que cambia solo entre modo claro y oscuro.\n\n\n\n10 dic 2026\n\n\n\n\n\n\nNo hay resultados"
+  },
+  {
+    "objectID": "dashboards/inflacion-quarto/index.html",
+    "href": "dashboards/inflacion-quarto/index.html",
+    "title": "Cody Proyect",
+    "section": "",
+    "text": "Inflación anual\n\n\n4,2%\n\n\n\n\n\n\n\n\n\n\n\n\nInflación mensual\n\n\n0,3%\n\n\n\n\n\n\n\n\n\n\n\n\nAlza en alimentos (la mayor)\n\n\n5,8%\n\n\n\n\n\n\n\n\n\nInflación anual, últimos 24 meses (%) — datos ilustrativos\n\n\n\n                                                    \n\n\n\n    \n    \n        \n    \n\n\nVariación anual por división (%) — datos ilustrativos"
+  },
+  {
+    "objectID": "dashboards.html",
+    "href": "dashboards.html",
+    "title": "Dashboards",
+    "section": "",
+    "text": "Ordenar por\n      Por defecto\n      \n        Actualizado - Más antiguo\n      \n      \n        Actualizado - Más reciente\n      \n      \n        Título\n      \n    \n  \n    \n      \n      \n    \n\n\n\n\n\n\n\n\n\n\nMercado laboral\n\n\n\nTrabajo\n\nLooker Studio\n\n\n\nEjemplo de dashboard de Looker Studio incrustado, con indicadores destacados arriba.\n\n\n\n14 dic 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nInflación (dashboard hecho con Quarto)\n\n\n\nPrecios\n\nPython\n\n\n\nEjemplo de dashboard construido directamente en Python con Quarto, sin Looker ni Power BI.\n\n\n\n12 dic 2026\n\n\n\n\n\n\nNo hay resultados"
+  },
+  {
+    "objectID": "LEEME.html",
+    "href": "LEEME.html",
+    "title": "De cero a código: blog de datos en Quarto",
+    "section": "",
+    "text": "Blog con portada, catálogo de dashboards, artículos y página Sobre el proyecto. Trae modo claro/oscuro (botón en la barra superior), paleta azul y componentes para indicadores, dashboards incrustados, notas metodológicas y tablas.\n\n\n\nQuarto: https://quarto.org/docs/get-started/\nGit y una cuenta en GitHub.\nR: install.packages(c(\"ggplot2\", \"knitr\", \"rmarkdown\"))\nPython: pip install -r requirements.txt\n\nPara editar puedes usar RStudio, Positron o VS Code con la extensión de Quarto.\n\n\n\nEn una terminal, dentro de esta carpeta:\nquarto preview\nSe abre el sitio en el navegador y se actualiza solo cada vez que guardas un archivo.\n\n\n\nEn _quarto.yml cambia:\n\ntitle: el nombre del blog.\nsite-url: la dirección final, por ejemplo https://tu-usuario.github.io/tu-repositorio/.\nhref: https://github.com/TU-USUARIO: tu perfil de GitHub.\n\nLuego edita index.qmd (texto de portada) y sobre.qmd.\n\n\n\n\nCrea un repositorio público en GitHub (por ejemplo blog).\nEn la carpeta del blog:\ngit init\ngit add .\ngit commit -m \"Primera versión del blog\"\ngit branch -M main\ngit remote add origin https://github.com/TU-USUARIO/blog.git\ngit push -u origin main\nquarto publish gh-pages\nEn GitHub, ve a Settings → Pages y confirma que la fuente sea la rama gh-pages. En un par de minutos el sitio queda en https://TU-USUARIO.github.io/blog/.\n\nCada vez que publiques algo nuevo:\ngit add .\ngit commit -m \"Nuevo artículo\"\ngit push\nquarto publish gh-pages\n\nLa carpeta _freeze/ guarda los resultados de tu código. Súbela siempre a GitHub: así el sitio no necesita volver a ejecutar R ni Python para publicarse.\n\n\n\n\nCopia una carpeta de posts/ (la de R o la de Python), cámbiale el nombre (por ejemplo posts/2027-01-15-mi-tema/) y edita su index.qmd:\n---\ntitle: \"Título del artículo\"\ndescription: \"Frase que aparece en la tarjeta del listado.\"\ndate: 2027-01-15\ncategories: [Educación, R]\nimage: miniatura.png     # opcional: si no hay, se usa el primer gráfico\n---\n\n\n\nCopia dashboards/mercado-laboral/ y en su index.qmd cambia el enlace:\n\n\nLooker Studio: Archivo → Insertar informe → activar → copiar la URL de inserción.\nPower BI: Archivo → Insertar informe → Publicar en la web (público) → copiar el enlace.\nVersión oscura (opcional): si haces una copia del panel con colores oscuros, agrega url-oscuro=\"ENLACE-DE-LA-VERSION-OSCURA\" y se cargará sola cuando el lector active el modo oscuro.\n\nTambién puedes construir el dashboard directamente en Python o R con Quarto: mira dashboards/inflacion-quarto/index.qmd.\n\n\n\nFila de indicadores\n::: {.kpi-fila}\n\n\n\n:::\ntono puede ser positivo (verde), negativo (rojo) o no ponerse (gris). Deja una línea en blanco entre indicadores.\nNota metodológica, resumen y fuente\n::: {.nota-metodologica}\n- **Fuente:** ...\n:::\n\n::: {.resumen}\n- Hallazgo principal...\n:::\n\n[Fuente: INE, 2025.]{.fuente}\nTabla con estilo académico: en el chunk que genera la tabla, agrega #| classes: tabla-academica.\n\n\n\nR (ggplot2)\nsource(\"utilidades/tema_indice.R\")\nggplot(datos, aes(x, y, fill = grupo)) + geom_col() +\n  scale_fill_indice() + theme_indice()\nPara que el gráfico cambie con el modo claro/oscuro, agrega #| renderings: [light, dark] al chunk y dibújalo dos veces: con theme_indice(\"claro\") y con theme_indice(\"oscuro\") (ejemplo en posts/2026-12-10-matricula-r/).\nPython (plotly)\nfrom utilidades.tema_indice import usar_plotly\nusar_plotly()\nLos gráficos de plotly cambian de colores solos con el modo claro/oscuro.\nPaleta\n\n\n\n\n\n\n\nUso\nColores\n\n\n\n\nCategorías\n#1E4E8C #4A90D9 #9CC3EB #E39B2D #2E9C8F #7A8799\n\n\nSecuencial (mapas de calor)\n#EAF2FB #BFD7F2 #7FAEE3 #3B7DD0 #1E4E8C #0E2A52\n\n\nDivergente\n#C27C0E #E8C27A #E8ECF2 #7FAEE3 #1E4E8C\n\n\n\nUsa el ámbar solo para destacar el dato importante; el resto en azules.\n\n\n\n\nColores del modo claro: estilos/indice-claro.scss\nColores del modo oscuro: estilos/indice-oscuro.scss\nComponentes (indicadores, notas, tarjetas): estilos/componentes.css"
+  },
+  {
+    "objectID": "LEEME.html#instalar-una-sola-vez",
+    "href": "LEEME.html#instalar-una-sola-vez",
+    "title": "De cero a código: blog de datos en Quarto",
+    "section": "",
+    "text": "Quarto: https://quarto.org/docs/get-started/\nGit y una cuenta en GitHub.\nR: install.packages(c(\"ggplot2\", \"knitr\", \"rmarkdown\"))\nPython: pip install -r requirements.txt\n\nPara editar puedes usar RStudio, Positron o VS Code con la extensión de Quarto."
+  },
+  {
+    "objectID": "LEEME.html#verlo-en-tu-computador",
+    "href": "LEEME.html#verlo-en-tu-computador",
+    "title": "De cero a código: blog de datos en Quarto",
+    "section": "",
+    "text": "En una terminal, dentro de esta carpeta:\nquarto preview\nSe abre el sitio en el navegador y se actualiza solo cada vez que guardas un archivo."
+  },
+  {
+    "objectID": "LEEME.html#personalizar-lo-básico",
+    "href": "LEEME.html#personalizar-lo-básico",
+    "title": "De cero a código: blog de datos en Quarto",
+    "section": "",
+    "text": "En _quarto.yml cambia:\n\ntitle: el nombre del blog.\nsite-url: la dirección final, por ejemplo https://tu-usuario.github.io/tu-repositorio/.\nhref: https://github.com/TU-USUARIO: tu perfil de GitHub.\n\nLuego edita index.qmd (texto de portada) y sobre.qmd."
+  },
+  {
+    "objectID": "LEEME.html#publicar-gratis-en-github-pages",
+    "href": "LEEME.html#publicar-gratis-en-github-pages",
+    "title": "De cero a código: blog de datos en Quarto",
+    "section": "",
+    "text": "Crea un repositorio público en GitHub (por ejemplo blog).\nEn la carpeta del blog:\ngit init\ngit add .\ngit commit -m \"Primera versión del blog\"\ngit branch -M main\ngit remote add origin https://github.com/TU-USUARIO/blog.git\ngit push -u origin main\nquarto publish gh-pages\nEn GitHub, ve a Settings → Pages y confirma que la fuente sea la rama gh-pages. En un par de minutos el sitio queda en https://TU-USUARIO.github.io/blog/.\n\nCada vez que publiques algo nuevo:\ngit add .\ngit commit -m \"Nuevo artículo\"\ngit push\nquarto publish gh-pages\n\nLa carpeta _freeze/ guarda los resultados de tu código. Súbela siempre a GitHub: así el sitio no necesita volver a ejecutar R ni Python para publicarse."
+  },
+  {
+    "objectID": "LEEME.html#escribir-un-artículo-nuevo",
+    "href": "LEEME.html#escribir-un-artículo-nuevo",
+    "title": "De cero a código: blog de datos en Quarto",
+    "section": "",
+    "text": "Copia una carpeta de posts/ (la de R o la de Python), cámbiale el nombre (por ejemplo posts/2027-01-15-mi-tema/) y edita su index.qmd:\n---\ntitle: \"Título del artículo\"\ndescription: \"Frase que aparece en la tarjeta del listado.\"\ndate: 2027-01-15\ncategories: [Educación, R]\nimage: miniatura.png     # opcional: si no hay, se usa el primer gráfico\n---"
+  },
+  {
+    "objectID": "LEEME.html#agregar-un-dashboard",
+    "href": "LEEME.html#agregar-un-dashboard",
+    "title": "De cero a código: blog de datos en Quarto",
+    "section": "",
+    "text": "Copia dashboards/mercado-laboral/ y en su index.qmd cambia el enlace:\n\n\nLooker Studio: Archivo → Insertar informe → activar → copiar la URL de inserción.\nPower BI: Archivo → Insertar informe → Publicar en la web (público) → copiar el enlace.\nVersión oscura (opcional): si haces una copia del panel con colores oscuros, agrega url-oscuro=\"ENLACE-DE-LA-VERSION-OSCURA\" y se cargará sola cuando el lector active el modo oscuro.\n\nTambién puedes construir el dashboard directamente en Python o R con Quarto: mira dashboards/inflacion-quarto/index.qmd."
+  },
+  {
+    "objectID": "LEEME.html#componentes-disponibles",
+    "href": "LEEME.html#componentes-disponibles",
+    "title": "De cero a código: blog de datos en Quarto",
+    "section": "",
+    "text": "Fila de indicadores\n::: {.kpi-fila}\n\n\n\n:::\ntono puede ser positivo (verde), negativo (rojo) o no ponerse (gris). Deja una línea en blanco entre indicadores.\nNota metodológica, resumen y fuente\n::: {.nota-metodologica}\n- **Fuente:** ...\n:::\n\n::: {.resumen}\n- Hallazgo principal...\n:::\n\n[Fuente: INE, 2025.]{.fuente}\nTabla con estilo académico: en el chunk que genera la tabla, agrega #| classes: tabla-academica."
+  },
+  {
+    "objectID": "LEEME.html#gráficos-con-la-paleta-del-blog",
+    "href": "LEEME.html#gráficos-con-la-paleta-del-blog",
+    "title": "De cero a código: blog de datos en Quarto",
+    "section": "",
+    "text": "R (ggplot2)\nsource(\"utilidades/tema_indice.R\")\nggplot(datos, aes(x, y, fill = grupo)) + geom_col() +\n  scale_fill_indice() + theme_indice()\nPara que el gráfico cambie con el modo claro/oscuro, agrega #| renderings: [light, dark] al chunk y dibújalo dos veces: con theme_indice(\"claro\") y con theme_indice(\"oscuro\") (ejemplo en posts/2026-12-10-matricula-r/).\nPython (plotly)\nfrom utilidades.tema_indice import usar_plotly\nusar_plotly()\nLos gráficos de plotly cambian de colores solos con el modo claro/oscuro.\nPaleta\n\n\n\n\n\n\n\nUso\nColores\n\n\n\n\nCategorías\n#1E4E8C #4A90D9 #9CC3EB #E39B2D #2E9C8F #7A8799\n\n\nSecuencial (mapas de calor)\n#EAF2FB #BFD7F2 #7FAEE3 #3B7DD0 #1E4E8C #0E2A52\n\n\nDivergente\n#C27C0E #E8C27A #E8ECF2 #7FAEE3 #1E4E8C\n\n\n\nUsa el ámbar solo para destacar el dato importante; el resto en azules."
+  },
+  {
+    "objectID": "LEEME.html#cambiar-el-diseño",
+    "href": "LEEME.html#cambiar-el-diseño",
+    "title": "De cero a código: blog de datos en Quarto",
+    "section": "",
+    "text": "Colores del modo claro: estilos/indice-claro.scss\nColores del modo oscuro: estilos/indice-oscuro.scss\nComponentes (indicadores, notas, tarjetas): estilos/componentes.css"
+  },
+  {
+    "objectID": "posts/2026-12-14-desigualdad-python/index.html",
+    "href": "posts/2026-12-14-desigualdad-python/index.html",
+    "title": "¿Qué tan desigual es el ingreso en la región?",
+    "section": "",
+    "text": "Ejemplo con datos ilustrativos: reemplázalos por tus propios datos.\nEl coeficiente de Gini resume la desigualdad en un solo número, pero oculta lo que pasa en los extremos.\nUsa este archivo como plantilla para tus artículos en Python.\nLa desigualdad de ingresos suele resumirse en un único número. Dos países con el mismo coeficiente de Gini pueden tener distribuciones muy distintas en los extremos."
+  },
+  {
+    "objectID": "posts/2026-12-14-desigualdad-python/index.html#lo-que-dicen-los-datos",
+    "href": "posts/2026-12-14-desigualdad-python/index.html#lo-que-dicen-los-datos",
+    "title": "¿Qué tan desigual es el ingreso en la región?",
+    "section": "Lo que dicen los datos",
+    "text": "Lo que dicen los datos\n\nCoeficiente de Gini0,46▼ 0,02 vs. 2015\nTasa de desempleo8,7%▼ 0,3 pp\nInflación anual4,2%▲ 0,4 pp\nPaíses en la muestra12Sin cambios\n\n\n\nVer código\nimport pandas as pd\nimport plotly.express as px\nfrom utilidades.tema_indice import usar_plotly\n\nusar_plotly()\n\nanios = list(range(2015, 2026))\ndatos = pd.DataFrame({\n    \"año\": anios * 3,\n    \"país\": [\"País A\"] * 11 + [\"País B\"] * 11 + [\"País C\"] * 11,\n    \"gini\": [0.50, 0.49, 0.49, 0.48, 0.48, 0.47, 0.49, 0.47, 0.46, 0.46, 0.45,\n             0.44, 0.44, 0.43, 0.43, 0.42, 0.42, 0.44, 0.43, 0.42, 0.41, 0.41,\n             0.53, 0.53, 0.52, 0.52, 0.51, 0.51, 0.53, 0.52, 0.51, 0.50, 0.50],\n})\n\nfig = px.line(datos, x=\"año\", y=\"gini\", color=\"país\", markers=True,\n              labels={\"año\": \"\", \"gini\": \"Coeficiente de Gini\", \"país\": \"\"})\nfig.update_traces(line=dict(width=3))\nfig.update_layout(height=420, hovermode=\"x unified\", yaxis_tickformat=\".2f\")\nfig.show()\n\n\n\n\n                            \n                                            \n\n\nFigura 1: Coeficiente de Gini por país, 2015–2025 (datos ilustrativos).\n\n\n\n\nFuente: datos ilustrativos para este ejemplo."
+  },
+  {
+    "objectID": "posts/2026-12-14-desigualdad-python/index.html#tabla-resumen",
+    "href": "posts/2026-12-14-desigualdad-python/index.html#tabla-resumen",
+    "title": "¿Qué tan desigual es el ingreso en la región?",
+    "section": "Tabla resumen",
+    "text": "Tabla resumen\n\n\nVer código\nfrom IPython.display import Markdown\n\ntabla = pd.DataFrame({\n    \"Región\": [\"Norte\", \"Centro\", \"Sur\", \"**Total**\"],\n    \"2023\": [\"1.245\", \"3.870\", \"982\", \"**6.097**\"],\n    \"2024\": [\"1.310\", \"3.902\", \"1.011\", \"**6.223**\"],\n    \"Var. %\": [\"5,2\", \"0,8\", \"3,0\", \"**2,1**\"],\n})\nMarkdown(tabla.to_markdown(index=False, colalign=(\"left\", \"right\", \"right\", \"right\")))\n\n\n\n\nTabla 1: Ingreso medio por región (miles de pesos, datos ilustrativos).\n\n\n\n\n\n\nRegión\n2023\n2024\nVar. %\n\n\n\n\nNorte\n1.245\n1.310\n5,2\n\n\nCentro\n3.870\n3.902\n0,8\n\n\nSur\n982\n1.011\n3,0\n\n\nTotal\n6.097\n6.223\n2,1\n\n\n\n\n\n\n\n\n\n\nFuente: nombre de la institución o base de datos.\nPeriodo: 2015–2025.\nMuestra: tamaño, unidad de análisis y método de selección.\nLimitaciones: qué no permite concluir este análisis."
+  }
+]
