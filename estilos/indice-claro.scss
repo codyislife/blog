@@ -1,0 +1,58 @@
+/*-- scss:defaults --*/
+// Paleta clara: fondo gris azulado, tarjetas blancas, azul profundo.
+$fondo:        #F3F5F8;
+$superficie:   #FFFFFF;
+$texto:        #142033;
+$texto-suave:  #5A6678;
+$fondo-suave:  #E8ECF2;
+$borde:        #D5DCE5;
+$azul:         #1E4E8C;
+$ambar:        #C27C0E;
+$positivo:     #1F7A4D;
+$negativo:     #B42318;
+
+$body-bg: $fondo;
+$body-color: $texto;
+$primary: $azul;
+$secondary: $texto-suave;
+$info: #4A90D9;
+$warning: #E39B2D;
+$success: $positivo;
+$danger: $negativo;
+// Cajas de valor de los dashboards de Quarto (color="primary", "info", "warning"...)
+$valuebox-bg-primary: $azul;
+$valuebox-bg-info: $info;
+$valuebox-bg-warning: $warning;
+$valuebox-bg-success: $positivo;
+$valuebox-bg-danger: $negativo;
+$link-color: $azul;
+$border-color: $borde;
+$navbar-bg: $superficie;
+$navbar-fg: $texto;
+$navbar-hl: $azul;
+$footer-bg: $fondo-suave;
+$footer-fg: $texto-suave;
+$code-bg: $fondo-suave;
+$table-border-color: $borde;
+$text-muted: $texto-suave;
+
+// Letras: títulos con serif elegante, cuerpo sin remates (más "plataforma de datos").
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+$font-family-monospace: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+$headings-font-weight: 700;
+$font-size-root: 17px;
+
+/*-- scss:rules --*/
+:root {
+  --ix-fondo: #{$fondo};
+  --ix-superficie: #{$superficie};
+  --ix-texto: #{$texto};
+  --ix-texto-suave: #{$texto-suave};
+  --ix-fondo-suave: #{$fondo-suave};
+  --ix-borde: #{$borde};
+  --ix-azul: #{$azul};
+  --ix-ambar: #{$ambar};
+  --ix-positivo: #{$positivo};
+  --ix-negativo: #{$negativo};
+}

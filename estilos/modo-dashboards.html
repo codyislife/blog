@@ -1,0 +1,59 @@
+<script>
+/* Se ejecuta cada vez que el lector cambia entre modo claro y oscuro:
+   1) Los dashboards incrustados con versión oscura (atributo data-src-oscuro) se cambian solos.
+   2) Los gráficos de plotly cambian los colores de la paleta clara por su equivalente oscuro. */
+(function () {
+  var CLARO_A_OSCURO = {
+    "#1e4e8c": "#6fa8f0", "#4a90d9": "#3b7dd0", "#9cc3eb": "#bfd7f2",
+    "#e39b2d": "#f0b44c", "#2e9c8f": "#4cc2b3", "#7a8799": "#93a0b2"
+  };
+  var OSCURO_A_CLARO = {};
+  Object.keys(CLARO_A_OSCURO).forEach(function (k) { OSCURO_A_CLARO[CLARO_A_OSCURO[k]] = k; });
+
+  function esOscuro() { return document.body.classList.contains("quarto-dark"); }
+
+  function cambiarDashboards(oscuro) {
+    document.querySelectorAll("iframe[data-src-oscuro]").forEach(function (f) {
+      if (!f.dataset.srcClaro) { f.dataset.srcClaro = f.getAttribute("src"); }
+      var destino = oscuro ? f.dataset.srcOscuro : f.dataset.srcClaro;
+      if (destino && f.getAttribute("src") !== destino) { f.setAttribute("src", destino); }
+    });
+  }
+
+  function recolorear(valor, mapa) {
+    if (typeof valor === "string") {
+      var c = mapa[valor.toLowerCase()];
+      return c ? c : valor;
+    }
+    if (Array.isArray(valor)) { return valor.map(function (v) { return recolorear(v, mapa); }); }
+    if (valor && typeof valor === "object") {
+      var copia = {};
+      Object.keys(valor).forEach(function (k) { copia[k] = recolorear(valor[k], mapa); });
+      return copia;
+    }
+    return valor;
+  }
+
+  function cambiarGraficos(oscuro) {
+    if (!window.Plotly) { return; }
+    var mapa = oscuro ? CLARO_A_OSCURO : OSCURO_A_CLARO;
+    document.querySelectorAll(".js-plotly-plot").forEach(function (g) {
+      if (!g.data) { return; }
+      var modo = oscuro ? "oscuro" : "claro";
+      if ((g.dataset.modoIndice || "claro") === modo) { return; }
+      g.dataset.modoIndice = modo;
+      window.Plotly.react(g, recolorear(g.data, mapa), recolorear(g.layout, mapa));
+    });
+  }
+
+  function actualizar() {
+    var oscuro = esOscuro();
+    cambiarDashboards(oscuro);
+    cambiarGraficos(oscuro);
+  }
+
+  new MutationObserver(actualizar).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  actualizar();
+  window.addEventListener("load", function () { setTimeout(actualizar, 50); });
+})();
+</script>

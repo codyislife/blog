@@ -1,0 +1,21 @@
+---
+title: "Sobre el proyecto"
+toc: false
+---
+
+Un espacio para mirar distintos temas de las ciencias sociales a través de los datos: dashboards interactivos, estadísticas y artículos.
+
+## Quién escribe
+
+Tu formación, tus áreas de interés y por qué empezaste este proyecto.
+
+## Principios
+
+- Cada cifra lleva su fuente y su fecha de actualización.
+- El código de los análisis es abierto: en cada artículo puedes desplegar "Ver código".
+- Se separa el análisis de los datos de la opinión.
+- Las correcciones se señalan al final de cada página.
+
+## Contacto
+
+Correo, GitHub u otras redes.

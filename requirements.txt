@@ -1,0 +1,5 @@
+jupyter
+plotly
+pandas
+tabulate
+matplotlib

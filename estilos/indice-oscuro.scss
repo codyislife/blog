@@ -1,0 +1,57 @@
+/*-- scss:defaults --*/
+// Paleta oscura: azul noche (no negro puro), azules más luminosos.
+$fondo:        #0E141C;
+$superficie:   #161E29;
+$texto:        #E6EBF2;
+$texto-suave:  #93A0B2;
+$fondo-suave:  #1C2633;
+$borde:        #2A3646;
+$azul:         #6FA8F0;
+$ambar:        #F0B44C;
+$positivo:     #5CC38C;
+$negativo:     #F0857A;
+
+$body-bg: $fondo;
+$body-color: $texto;
+$primary: $azul;
+$secondary: $texto-suave;
+$info: #3B7DD0;
+$warning: #F0B44C;
+$success: $positivo;
+$danger: $negativo;
+// Cajas de valor de los dashboards de Quarto (color="primary", "info", "warning"...)
+$valuebox-bg-primary: $azul;
+$valuebox-bg-info: $info;
+$valuebox-bg-warning: $warning;
+$valuebox-bg-success: $positivo;
+$valuebox-bg-danger: $negativo;
+$link-color: $azul;
+$border-color: $borde;
+$navbar-bg: $superficie;
+$navbar-fg: $texto;
+$navbar-hl: $azul;
+$footer-bg: $superficie;
+$footer-fg: $texto-suave;
+$code-bg: $fondo-suave;
+$table-border-color: $borde;
+$text-muted: $texto-suave;
+
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+$font-family-monospace: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+$headings-font-weight: 700;
+$font-size-root: 17px;
+
+/*-- scss:rules --*/
+:root {
+  --ix-fondo: #{$fondo};
+  --ix-superficie: #{$superficie};
+  --ix-texto: #{$texto};
+  --ix-texto-suave: #{$texto-suave};
+  --ix-fondo-suave: #{$fondo-suave};
+  --ix-borde: #{$borde};
+  --ix-azul: #{$azul};
+  --ix-ambar: #{$ambar};
+  --ix-positivo: #{$positivo};
+  --ix-negativo: #{$negativo};
+}

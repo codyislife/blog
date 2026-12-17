@@ -1,0 +1,46 @@
+---
+pagetitle: "De cero a código · Dashboards y datos sobre ciencias sociales"
+page-layout: full
+title-block-style: none
+toc: false
+listing:
+  - id: dashboards-destacados
+    contents: dashboards
+    type: grid
+    grid-columns: 3
+    max-items: 3
+    sort: "date desc"
+    fields: [image, title, description, date]
+    image-placeholder: imagenes/miniatura-generica.png
+  - id: articulos-recientes
+    contents: posts
+    type: grid
+    grid-columns: 3
+    max-items: 6
+    sort: "date desc"
+    categories: false
+    fields: [image, categories, title, description, date]
+    image-placeholder: imagenes/miniatura-generica.png
+---
+
+::: {.portada}
+[Datos · Dashboards · Análisis]{.antetitulo}
+
+# Los datos detrás de los debates {.unnumbered .unlisted}
+
+[Dashboards interactivos, estadísticas y artículos sobre ciencias sociales, con las fuentes y la metodología siempre a la vista.]{.bajada}
+:::
+
+## Dashboards {.unnumbered .unlisted}
+
+::: {#dashboards-destacados}
+:::
+
+[Ver todos los dashboards →](dashboards.qmd)
+
+## Artículos recientes {.unnumbered .unlisted}
+
+::: {#articulos-recientes}
+:::
+
+[Ver todos los artículos →](articulos.qmd)

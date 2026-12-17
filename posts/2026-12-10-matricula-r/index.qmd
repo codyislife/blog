@@ -1,0 +1,51 @@
+---
+title: "La matrícula universitaria se duplicó: ¿y la calidad?"
+description: "Un ejemplo de artículo en R: gráfico de ggplot2 que cambia solo entre modo claro y oscuro."
+date: 2026-12-10
+categories: [Educación, R]
+knitr:
+  opts_chunk:
+    dev.args: {bg: "transparent"}
+---
+
+::: {.resumen}
+- **Ejemplo con datos ilustrativos:** reemplázalos por tus propios datos.
+- El gráfico usa `renderings: [light, dark]`, así que se dibuja dos veces y el sitio muestra la versión que corresponde al modo del lector.
+:::
+
+Más estudiantes no siempre significa mejores resultados. Así se ve la evolución de la matrícula por tipo de institución.
+
+```{r}
+#| renderings: [light, dark]
+#| fig-width: 8
+#| fig-height: 4.5
+source("utilidades/tema_indice.R")
+
+datos <- data.frame(
+  anio = rep(2010:2025, 3),
+  tipo = rep(c("Universidades", "Institutos profesionales", "Centros de formación técnica"), each = 16),
+  miles = c(round(seq(580, 760, length.out = 16)),
+            round(seq(220, 420, length.out = 16)),
+            round(seq(120, 150, length.out = 16)))
+)
+
+grafico <- function(modo) {
+  ggplot(datos, aes(anio, miles, fill = tipo)) +
+    geom_col(width = 0.75) +
+    scale_fill_indice(modo, name = NULL) +
+    scale_y_continuous(labels = function(x) format(x, big.mark = ".")) +
+    labs(x = NULL, y = "Miles de estudiantes",
+         title = "Matrícula de pregrado por tipo de institución",
+         caption = "Fuente: datos ilustrativos para este ejemplo.") +
+    theme_indice(modo)
+}
+
+grafico("claro")
+grafico("oscuro")
+```
+
+::: {.nota-metodologica}
+- **Fuente:** nombre de la institución o base de datos.
+- **Periodo:** 2010–2025.
+- **Limitaciones:** qué no permite concluir este análisis.
+:::

@@ -1,0 +1,16 @@
+---
+title: "Artículos"
+subtitle: "Análisis, notas metodológicas y opinión."
+page-layout: full
+toc: false
+listing:
+  contents: posts
+  type: grid
+  grid-columns: 3
+  sort: "date desc"
+  categories: true
+  sort-ui: [date, title]
+  filter-ui: true
+  fields: [image, categories, title, description, date, reading-time]
+  image-placeholder: imagenes/miniatura-generica.png
+---

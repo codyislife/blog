@@ -1,0 +1,32 @@
+---
+title: "Mercado laboral"
+description: "Ejemplo de dashboard de Looker Studio incrustado, con indicadores destacados arriba."
+date: 2026-12-14
+categories: [Trabajo, Looker Studio]
+image: miniatura.png
+---
+
+::: {.kpi-fila}
+{{< kpi valor="8,7%" etiqueta="Tasa de desempleo" variacion="▼ 0,3 pp vs. trimestre anterior" tono="positivo" >}}
+
+{{< kpi valor="9,4 M" etiqueta="Personas ocupadas" variacion="▲ 1,8% interanual" tono="positivo" >}}
+
+{{< kpi valor="27,1%" etiqueta="Tasa de informalidad" variacion="▲ 0,5 pp" tono="negativo" >}}
+
+{{< kpi valor="62,3%" etiqueta="Tasa de participación" variacion="Sin cambios" >}}
+:::
+
+<!--
+Cambia url por el enlace de inserción de tu informe (en Looker Studio: Archivo → Insertar informe → Insertar URL o código).
+Si haces una versión oscura del mismo informe, pega su enlace en url-oscuro y se cargará sola en modo oscuro.
+Este enlace es el informe de ejemplo que publica Google en su documentación.
+-->
+{{< dashboard url="https://lookerstudio.google.com/embed/reporting/1se-9ZRSukdgQUiRqYTSjT8nFLTV0v8Uq/page/y5MR" alto="760" titulo="Dashboard de ejemplo de Looker Studio" >}}
+
+[Fuente: [institución]. Última actualización de los datos: [fecha].]{.fuente}
+
+::: {.nota-metodologica}
+- **Qué muestra:** describe en una frase qué se puede explorar en el panel.
+- **Fuente y periodicidad:** de dónde vienen los datos y cada cuánto se actualizan.
+- **Cómo leerlo:** filtros disponibles y advertencias.
+:::

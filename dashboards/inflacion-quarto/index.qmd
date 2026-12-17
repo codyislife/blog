@@ -1,0 +1,73 @@
+---
+title: "Inflación (dashboard hecho con Quarto)"
+description: "Ejemplo de dashboard construido directamente en Python con Quarto, sin Looker ni Power BI."
+date: 2026-12-12
+categories: [Precios, Python]
+image: miniatura.png
+format:
+  dashboard:
+    # Los dashboards de Quarto usan su propio formato: aquí se le aplica el mismo diseño del blog.
+    theme:
+      light: [cosmo, ../../estilos/indice-claro.scss]
+      dark: [cosmo, ../../estilos/indice-oscuro.scss]
+    respect-user-color-scheme: true
+    scrolling: true          # la página se desplaza como el resto del blog
+    css: ../../estilos/componentes.css
+    include-after-body: ../../estilos/modo-dashboards.html
+---
+
+```{python}
+#| include: false
+import pandas as pd
+import plotly.express as px
+from utilidades.tema_indice import usar_plotly, PALETA
+usar_plotly()
+
+meses = pd.date_range("2024-01-01", periods=24, freq="MS")
+ipc = [4.5, 4.4, 4.1, 3.8, 3.6, 3.9, 4.0, 4.2, 4.5, 4.6, 4.3, 4.2,
+       4.0, 3.9, 3.7, 3.6, 3.8, 4.0, 4.1, 4.3, 4.4, 4.3, 4.2, 4.2]
+datos = pd.DataFrame({"mes": meses, "ipc": ipc})
+divisiones = pd.DataFrame({
+    "división": ["Alimentos", "Vivienda", "Transporte", "Salud", "Educación", "Vestuario"],
+    "variación": [5.8, 4.9, 3.1, 4.4, 5.2, -0.6],
+}).sort_values("variación")
+```
+
+## Fila
+
+```{python}
+#| content: valuebox
+#| title: "Inflación anual"
+dict(icon="graph-up-arrow", color="primary", value="4,2%")
+```
+
+```{python}
+#| content: valuebox
+#| title: "Inflación mensual"
+dict(icon="calendar3", color="info", value="0,3%")
+```
+
+```{python}
+#| content: valuebox
+#| title: "Alza en alimentos (la mayor)"
+dict(icon="basket", color="warning", value="5,8%")
+```
+
+## Fila
+
+```{python}
+#| title: "Inflación anual, últimos 24 meses (%) — datos ilustrativos"
+# En los dashboards de Quarto cada línea que devuelve algo se muestra,
+# por eso el gráfico se arma en una sola expresión encadenada.
+(px.line(datos, x="mes", y="ipc", markers=True, labels={"mes": "", "ipc": "%"})
+   .update_traces(line=dict(width=3)))
+```
+
+```{python}
+#| title: "Variación anual por división (%) — datos ilustrativos"
+colores = [PALETA["ambar"] if v == divisiones["variación"].max() else PALETA["azul_profundo"]
+           for v in divisiones["variación"]]
+(px.bar(divisiones, x="variación", y="división", orientation="h",
+        labels={"variación": "%", "división": ""})
+   .update_traces(marker_color=colores))
+```

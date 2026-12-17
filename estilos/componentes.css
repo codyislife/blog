@@ -1,0 +1,141 @@
+/* Componentes del blog. Los colores salen de las variables --ix-* que
+   definen indice-claro.scss e indice-oscuro.scss, así funcionan en ambos modos. */
+
+/* ---------- Portada ---------- */
+.portada {
+  border-bottom: 1px solid var(--ix-borde);
+  margin-bottom: 2rem;
+  padding: 1.5rem 0 2rem;
+}
+.portada .antetitulo {
+  color: var(--ix-azul);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.portada h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  letter-spacing: -.015em;
+  line-height: 1.12;
+  margin: .4rem 0 .8rem;
+}
+.portada p.bajada {
+  color: var(--ix-texto-suave);
+  font-size: 1.15rem;
+  max-width: 46rem;
+}
+
+/* ---------- Fila de indicadores (KPI) ---------- */
+.kpi-fila {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  margin: 1.5rem 0;
+}
+.kpi {
+  background: var(--ix-superficie);
+  border: 1px solid var(--ix-borde);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1rem 1.15rem;
+}
+.kpi-etiqueta { color: var(--ix-texto-suave); font-size: .8rem; }
+.kpi-valor {
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1;
+}
+.kpi-var { color: var(--ix-texto-suave); font-size: .8rem; }
+.kpi-var.positivo { color: var(--ix-positivo); }
+.kpi-var.negativo { color: var(--ix-negativo); }
+
+/* ---------- Dashboard incrustado ---------- */
+.dashboard-marco {
+  background: var(--ix-superficie);
+  border: 1px solid var(--ix-borde);
+  border-radius: 10px;
+  margin: 1rem 0 .4rem;
+  overflow: hidden;
+  width: 100%;
+}
+.dashboard-marco iframe { border: 0; display: block; height: 100%; width: 100%; }
+.dashboard-marco.proporcion { aspect-ratio: 16 / 9; }
+@media (max-width: 768px) { .dashboard-marco.proporcion { aspect-ratio: 4 / 5; } }
+
+/* ---------- Fuente de datos ---------- */
+.fuente { color: var(--ix-texto-suave); font-size: .8rem; margin-top: .3rem; }
+
+/* ---------- Nota metodológica ---------- */
+.nota-metodologica {
+  background: var(--ix-fondo-suave);
+  border-left: 4px solid var(--ix-azul);
+  border-radius: 0 8px 8px 0;
+  font-size: .92rem;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+}
+.nota-metodologica > :first-child { margin-top: 0; }
+.nota-metodologica > :last-child { margin-bottom: 0; }
+.nota-metodologica::before {
+  color: var(--ix-azul);
+  content: "NOTA METODOLÓGICA";
+  display: block;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  margin-bottom: .5rem;
+}
+
+/* ---------- Resumen (puntos clave) ---------- */
+.resumen {
+  border-bottom: 1px solid var(--ix-borde);
+  border-top: 2px solid var(--ix-texto);
+  margin: 1.5rem 0;
+  padding: .9rem 0 .4rem;
+}
+.resumen::before {
+  content: "EN RESUMEN";
+  display: block;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  margin-bottom: .4rem;
+}
+
+/* ---------- Tablas académicas ---------- */
+.tabla-academica table, table.tabla-academica {
+  border-bottom: 2px solid var(--ix-texto) !important;
+  border-top: 2px solid var(--ix-texto) !important;
+  font-size: .92rem;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.tabla-academica thead { border-bottom: 1px solid var(--ix-texto); }
+.tabla-academica td, .tabla-academica th { border: 0 !important; }
+.tabla-academica tbody tr:nth-child(even) { background: var(--ix-fondo-suave); }
+
+/* ---------- Tarjetas de los listados ---------- */
+.quarto-grid-item.card {
+  background: var(--ix-superficie);
+  border: 1px solid var(--ix-borde);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.quarto-grid-item.card:hover {
+  box-shadow: 0 6px 18px rgba(20, 32, 51, .08);
+  transform: translateY(-2px);
+}
+.quarto-grid-item .card-title { font-family: Charter, "Iowan Old Style", Cambria, Georgia, serif; font-weight: 700; }
+.quarto-grid-item .listing-categories .listing-category {
+  border-color: var(--ix-borde);
+  color: var(--ix-azul);
+}
+.quarto-grid-item img.thumbnail-image { aspect-ratio: 16 / 9; object-fit: cover; }
+
+/* ---------- Gráficos: fondo transparente para que se adapten a ambos modos ---------- */
+.js-plotly-plot .plotly .main-svg { background: transparent !important; }

@@ -1,0 +1,60 @@
+project:
+  type: website
+  execute-dir: project          # el código corre desde la raíz: así encuentra utilidades/
+  resources:
+    - imagenes/
+
+lang: es
+
+website:
+  title: "Cody Proyect"
+  description: "Dashboards, estadísticas y análisis."
+  site-url: https://github.com/codyislife  
+  favicon: imagenes/favicon.svg
+  open-graph: true
+  search: true
+  reader-mode: false
+  page-navigation: false
+  navbar:
+    logo: imagenes/favicon.svg
+    left:
+      - href: index.qmd
+        text: Inicio
+      - href: dashboards.qmd
+        text: Dashboards
+      - href: articulos.qmd
+        text: Artículos
+      - href: sobre.qmd
+        text: Sobre el proyecto
+    right:
+      - icon: github
+        href: https://github.com/codyislife
+        aria-label: GitHub
+  page-footer:
+    left: "Textos y gráficos bajo licencia CC BY 4.0 salvo indicación contraria. Las fuentes se citan en cada página."
+    right: "Hecho con [Quarto](https://quarto.org)"
+
+format:
+  html:
+    theme:
+      light: [cosmo, estilos/indice-claro.scss]
+      dark: [cosmo, estilos/indice-oscuro.scss]
+    respect-user-color-scheme: true   # la primera visita sigue el modo del sistema del lector
+    css: estilos/componentes.css
+    include-after-body: estilos/modo-dashboards.html
+    toc: true
+    toc-title: "En esta página"
+    code-fold: true
+    code-summary: "Ver código"
+    code-tools: false
+    smooth-scroll: true
+    fig-responsive: true
+    lightbox: true
+
+shortcodes:
+  - shortcodes/indice.lua
+
+execute:
+  freeze: auto    # el código solo se vuelve a ejecutar cuando cambias ese archivo
+  warning: false
+  message: false

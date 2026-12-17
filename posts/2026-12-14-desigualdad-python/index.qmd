@@ -1,0 +1,78 @@
+---
+title: "¿Qué tan desigual es el ingreso en la región?"
+description: "Un ejemplo de artículo en Python: indicadores, gráfico interactivo con plotly, tabla y nota metodológica."
+date: 2026-12-14
+categories: [Economía, Python]
+image: miniatura.png
+---
+
+::: {.resumen}
+- **Ejemplo con datos ilustrativos:** reemplázalos por tus propios datos.
+- El coeficiente de Gini resume la desigualdad en un solo número, pero oculta lo que pasa en los extremos.
+- Usa este archivo como plantilla para tus artículos en Python.
+:::
+
+La desigualdad de ingresos suele resumirse en un único número. Dos países con el mismo coeficiente de Gini pueden tener distribuciones muy distintas en los extremos.
+
+## Lo que dicen los datos
+
+::: {.kpi-fila}
+{{< kpi valor="0,46" etiqueta="Coeficiente de Gini" variacion="▼ 0,02 vs. 2015" tono="positivo" >}}
+
+{{< kpi valor="8,7%" etiqueta="Tasa de desempleo" variacion="▼ 0,3 pp" tono="positivo" >}}
+
+{{< kpi valor="4,2%" etiqueta="Inflación anual" variacion="▲ 0,4 pp" tono="negativo" >}}
+
+{{< kpi valor="12" etiqueta="Países en la muestra" variacion="Sin cambios" >}}
+:::
+
+```{python}
+#| label: fig-gini
+#| fig-cap: "Coeficiente de Gini por país, 2015–2025 (datos ilustrativos)."
+import pandas as pd
+import plotly.express as px
+from utilidades.tema_indice import usar_plotly
+
+usar_plotly()
+
+anios = list(range(2015, 2026))
+datos = pd.DataFrame({
+    "año": anios * 3,
+    "país": ["País A"] * 11 + ["País B"] * 11 + ["País C"] * 11,
+    "gini": [0.50, 0.49, 0.49, 0.48, 0.48, 0.47, 0.49, 0.47, 0.46, 0.46, 0.45,
+             0.44, 0.44, 0.43, 0.43, 0.42, 0.42, 0.44, 0.43, 0.42, 0.41, 0.41,
+             0.53, 0.53, 0.52, 0.52, 0.51, 0.51, 0.53, 0.52, 0.51, 0.50, 0.50],
+})
+
+fig = px.line(datos, x="año", y="gini", color="país", markers=True,
+              labels={"año": "", "gini": "Coeficiente de Gini", "país": ""})
+fig.update_traces(line=dict(width=3))
+fig.update_layout(height=420, hovermode="x unified", yaxis_tickformat=".2f")
+fig.show()
+```
+
+[Fuente: datos ilustrativos para este ejemplo.]{.fuente}
+
+## Tabla resumen
+
+```{python}
+#| label: tbl-regiones
+#| tbl-cap: "Ingreso medio por región (miles de pesos, datos ilustrativos)."
+#| classes: tabla-academica
+from IPython.display import Markdown
+
+tabla = pd.DataFrame({
+    "Región": ["Norte", "Centro", "Sur", "**Total**"],
+    "2023": ["1.245", "3.870", "982", "**6.097**"],
+    "2024": ["1.310", "3.902", "1.011", "**6.223**"],
+    "Var. %": ["5,2", "0,8", "3,0", "**2,1**"],
+})
+Markdown(tabla.to_markdown(index=False, colalign=("left", "right", "right", "right")))
+```
+
+::: {.nota-metodologica}
+- **Fuente:** nombre de la institución o base de datos.
+- **Periodo:** 2015–2025.
+- **Muestra:** tamaño, unidad de análisis y método de selección.
+- **Limitaciones:** qué no permite concluir este análisis.
+:::

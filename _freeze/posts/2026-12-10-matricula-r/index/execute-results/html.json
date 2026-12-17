@@ -1,0 +1,17 @@
+{
+  "hash": "357dbc0c9c9789e816de11cba20c7551",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"La matrícula universitaria se duplicó: ¿y la calidad?\"\ndescription: \"Un ejemplo de artículo en R: gráfico de ggplot2 que cambia solo entre modo claro y oscuro.\"\ndate: 2026-12-10\ncategories: [Educación, R]\nknitr:\n  opts_chunk:\n    dev.args: {bg: \"transparent\"}\n---\n\n::: {.resumen}\n- **Ejemplo con datos ilustrativos:** reemplázalos por tus propios datos.\n- El gráfico usa `renderings: [light, dark]`, así que se dibuja dos veces y el sitio muestra la versión que corresponde al modo del lector.\n:::\n\nMás estudiantes no siempre significa mejores resultados. Así se ve la evolución de la matrícula por tipo de institución.\n\n\n::: {.cell renderings='[\"light\",\"dark\"]'}\n\n```{.r .cell-code}\nsource(\"utilidades/tema_indice.R\")\n\ndatos <- data.frame(\n  anio = rep(2010:2025, 3),\n  tipo = rep(c(\"Universidades\", \"Institutos profesionales\", \"Centros de formación técnica\"), each = 16),\n  miles = c(round(seq(580, 760, length.out = 16)),\n            round(seq(220, 420, length.out = 16)),\n            round(seq(120, 150, length.out = 16)))\n)\n\ngrafico <- function(modo) {\n  ggplot(datos, aes(anio, miles, fill = tipo)) +\n    geom_col(width = 0.75) +\n    scale_fill_indice(modo, name = NULL) +\n    scale_y_continuous(labels = function(x) format(x, big.mark = \".\")) +\n    labs(x = NULL, y = \"Miles de estudiantes\",\n         title = \"Matrícula de pregrado por tipo de institución\",\n         caption = \"Fuente: datos ilustrativos para este ejemplo.\") +\n    theme_indice(modo)\n}\n\ngrafico(\"claro\")\ngrafico(\"oscuro\")\n```\n\n::: {.cell-output-display}\n![](index_files/figure-html/unnamed-chunk-1-1.png){width=768}\n:::\n\n::: {.cell-output-display}\n![](index_files/figure-html/unnamed-chunk-1-2.png){width=768}\n:::\n:::\n\n\n::: {.nota-metodologica}\n- **Fuente:** nombre de la institución o base de datos.\n- **Periodo:** 2010–2025.\n- **Limitaciones:** qué no permite concluir este análisis.\n:::\n",
+    "supporting": [
+      "index_files"
+    ],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

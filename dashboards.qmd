@@ -1,0 +1,18 @@
+---
+title: "Dashboards"
+subtitle: "Paneles interactivos con datos actualizados. Cada uno indica su fuente y su fecha de actualización."
+page-layout: full
+toc: false
+listing:
+  contents: dashboards
+  type: grid
+  grid-columns: 3
+  sort: "date desc"
+  categories: true
+  sort-ui: [date, title]
+  filter-ui: true
+  fields: [image, categories, title, description, date]
+  field-display-names:
+    date: "Actualizado"
+  image-placeholder: imagenes/miniatura-generica.png
+---
