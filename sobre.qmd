@@ -3,19 +3,19 @@ title: "Sobre el proyecto"
 toc: false
 ---
 
-Un espacio para mirar distintos temas de las ciencias sociales a través de los datos: dashboards interactivos, estadísticas y artículos.
+Espacio donde facilito data compleja en datos cómodos y con sentido. 
 
 ## Quién escribe
 
-Tu formación, tus áreas de interés y por qué empezaste este proyecto.
+Actualmente tengo entre 20 a 30 años, me he dedicado durante todo mi desarrollo profesional al análisis, modelamiento y explicaciones de los datos. En el mundo de la IA creo que es necesario que, si se complementan las cosas, se puedan hacer de buena manera.
+
+Dentro de este blog realizaré dashboards los cuales voy a disponibilizar a público, como una forma de pasatiempo más que a nivel profesional. 
 
 ## Principios
 
-- Cada cifra lleva su fuente y su fecha de actualización.
-- El código de los análisis es abierto: en cada artículo puedes desplegar "Ver código".
-- Se separa el análisis de los datos de la opinión.
+- Trasparencia: Los datos publicados en este sitio son totalmente públicos, tanto en los visualizadores de datos como en los post que se realicen.
+- Código Abierto: Tanto el código, como el blog, es de código abierto. 
+- Las opiniones siempre serán vinculada a post, nunca al dashboards, todas las opiniones están fundamentadas en datos. 
 - Las correcciones se señalan al final de cada página.
 
-## Contacto
 
-Correo, GitHub u otras redes.
